@@ -24,8 +24,8 @@ public class DevisController {
     }
 
     @GetMapping("/{quantite}")
-    BigDecimal parChemin (@PathVariable int quantite , @RequestParam BigDecimal prixHt){
-        return remise.appliquer(prixHt, quantite);
+    DevisServices.Devis parChemin (@PathVariable int quantite , @RequestParam BigDecimal prixHt){
+        return devisService.calculer(prixHt, quantite);
     }
 
 }

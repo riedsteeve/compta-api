@@ -122,3 +122,6 @@ Hibernate: select f1_0.id,f1_0.rue,f1_0.code_postal,f1_0.ville,f1_0.nom from fou
  - ### Sixième requette : Obtenu : 400
 
 
+# TP final bon de commande
+
+
