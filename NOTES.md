@@ -21,8 +21,9 @@ Transfer-Encoding: chunked
 Date: Tue, 24 Nov 2026 13:59:35 GMT
 Connection: close
 
-{"groups":["liveness","readiness"],"status":"DOWN"}%
-`
+```json
+{"groups":["liveness","readiness"],"status":"DOWN"}
+```
 
 Et le status code 503 : Service indisponible
 
@@ -33,10 +34,12 @@ Et éffectivement après avoir rallumé la BDD le /health renvoie bien un status
 5 - Le méssage renvoyé quabnd la BDD est éteinte et que la l'application est relancé : 
 
 Connection imposible a la base de donnée.
-`HHH000247: ErrorCode: 0, SQLState: 08000
+
+```shell
+HHH000247: ErrorCode: 0, SQLState: 08000
 2026-11-24T15:05:11.696+01:00  WARN 26852 --- [compta-api] [           main] org.hibernate.orm.jdbc.error             : Socket fail to connect to localhost. Connection refused (connect failed)
 2026-11-24T15:05:11.698+01:00  WARN 26852 --- [compta-api] [           main] org.hibernate.orm.jdbc                   : HHH100046: Could not obtain connection to query JDBC database metadata
-`
+```
 
 6 - Commit
 
@@ -55,7 +58,7 @@ Par contre si c'étais un `upadate` a la place du validate ca aurais potentielem
 
 1 - Les test qui ont échoués : 
 
-`
+``` shell
 [ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project compta-api: Compilation failure: Compilation failure: 
 [ERROR] /Users/hounkpe-sagbo/Downloads/tp-01-demarrer-compta-api/compta-api/src/main/java/org/sebsy/compta/controllers/DevisControllerTest.java:[3,29] package org.junit.jupiter.api does not exist
 [ERROR] /Users/hounkpe-sagbo/Downloads/tp-01-demarrer-compta-api/compta-api/src/main/java/org/sebsy/compta/controllers/DevisControllerTest.java:[5,45] package org.springframework.boot.test.context does not exist
@@ -63,7 +66,7 @@ Par contre si c'étais un `upadate` a la place du validate ca aurais potentielem
 [ERROR] /Users/hounkpe-sagbo/Downloads/tp-01-demarrer-compta-api/compta-api/src/main/java/org/sebsy/compta/controllers/DevisControllerTest.java:[8,52] package org.springframework.test.web.servlet.assertj does not exist
 [ERROR] /Users/hounkpe-sagbo/Downloads/tp-01-demarrer-compta-api/compta-api/src/main/java/org/sebsy/compta/controllers/DevisControllerTest.java:[10,35] package org.assertj.core.api does not exist
 [ERROR] /Users/hounkpe-sagbo/Downloads/tp-01-demarrer-compta-api/compta-api/src/main/java/org/sebsy/compta/controllers/DevisControllerTest.java:[10,1] static import only from classes and interfaces
-`
+```
 
 Les tests ont échouées parce que le controlleur n'étais pas dans le bon package et j'ai aussi relevé un probleme de dépendance
 
@@ -84,10 +87,38 @@ Les tests ont échouées parce que le controlleur n'étais pas dans le bon packa
 
 Resultats de show-sql : 
 
-`
+```shell
 Hibernate: select a1_0.id,a1_0.actif,a1_0.designation,a1_0.id_fou,a1_0.prix,a1_0.ref from article a1_0 order by a1_0.ref
 Hibernate: select f1_0.id,f1_0.rue,f1_0.code_postal,f1_0.ville,f1_0.nom from fournisseur f1_0 where f1_0.id=?
 Hibernate: select f1_0.id,f1_0.rue,f1_0.code_postal,f1_0.ville,f1_0.nom from fournisseur f1_0 where f1_0.id=?
 Hibernate: select f1_0.id,f1_0.rue,f1_0.code_postal,f1_0.ville,f1_0.nom from fournisseur f1_0 where f1_0.id=?
-`
+```
+# TP 04 
+
+ - J'ai fais le controlleur pour article
+ - Les services et repos
+ - J'ai rajouté ArticleControllerTest du stater qui a été donné.
+   - J'ai rajouté @ParametreObjet au niveau du Pageable qui est une annotation de springDoc£. SpringDoc est la
+   bibliothèque qui génère swagger. ParametreObjet sert a dire a sping de na pas traiter cet objet comme un seul objet. Car j'avais une erreur 500.
+   - Et la ça marche
+   - ![img.png](img.png)
+
+ ## Approfondissement
+ - Qaund je post deux fois le meme arcticle, j'ai bien cette erreur : 
+ - `"trace": "org.springframework.dao.DataIntegrityViolationException: could not execute statement [(conn=182) Duplicate entry 'E01' for key 'uq_article_ref'] [insert into article (actif,designation,id_fou,prix,ref) values (?,?,?,?,?)]; SQL [insert into article (actif,designation,id_fou,prix,ref) values (?,?,?,?,?)]; constraint [uq_article_ref]\n\tat org.springframework.orm.jpa.hibernate.HibernateExceptionTranslator.`
+ - J'ai rajouté le levé d'exepetion dans le service. Et j'ai bien : 
+ - 
+ - `"status": 409,
+  "error": "Conflict",
+  "trace": "org.springframework.web.server.ResponseStatusException: 409 CONFLICT \"Cet Aarticle existe déja\"\n\tat org.sebsy.compta.service.CatalogueService.creer(CatalogueService.java:51)\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.`
+ - Je crée la branch `data-rest`
+
+ - J'ai rajouter le api.http : et voici les prédictions de chaque requettes :
+ - ### Première requette : Obtenu : 200
+ - ### Deuxième requette : Obtenu : 404
+ - ### Troisième requette : Obtenu : 200
+ - ### Quatrieme requette : Obtenu : 200
+ - ### Cinquième requette : 201, Location: /api/articles/{id}
+ - ### Sixième requette : Obtenu : 400
+
 
