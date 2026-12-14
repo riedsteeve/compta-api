@@ -123,5 +123,6 @@ Hibernate: select f1_0.id,f1_0.rue,f1_0.code_postal,f1_0.ville,f1_0.nom from fou
 
 
 # TP final bon de commande
-
+ - Le mvn test passe
+ - 
 
