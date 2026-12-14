@@ -3,6 +3,9 @@ package org.sebsy.compta.repo;
 import org.sebsy.compta.domain.Bon;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface BonRepository extends JpaRepository <Bon, Long>{
+import java.util.Optional;
 
+public interface BonRepository extends JpaRepository <Bon, Long>{
+    //Get bon par numéro
+    Optional<Bon> findByNumero(int numero);
 }
