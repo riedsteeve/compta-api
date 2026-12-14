@@ -25,6 +25,6 @@ public class CatalogueService {
     }
 
     public List <ArticleDto> tous(){
-        return articles.findAllByOrderByRefAsc().stream().map(ArticleDto::of).toList();
+        return articles.findAllWithFournisseur().stream().map(ArticleDto::of).toList();
     }
 }
