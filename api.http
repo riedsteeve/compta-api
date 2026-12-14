@@ -1,0 +1,25 @@
+@base = http://localhost:8081
+
+### 1. Les articles du fournisseur 3
+GET {{base}}/api/fournisseurs/3/articles
+
+### 2. Les articles du fournisseur 99 (inconnu)
+GET {{base}}/api/fournisseurs/99/articles
+
+### 3. L'article 1
+GET {{base}}/api/articles/1
+
+### 4. La page du contrat
+GET {{base}}/api/articles?page=0&size=3&sort=prix,desc
+
+### 5. Un POST valide
+POST {{base}}/api/articles
+Content-Type: application/json
+
+{"ref":"HTTP-01","designation":"Article créé depuis api.http","prix":3.50,"fournisseurId":3}
+
+### 6. Un POST invalide (prix négatif)
+POST {{base}}/api/articles
+Content-Type: application/json
+
+{"ref":"HTTP-02","designation":"Article de test invalide","prix":-2,"fournisseurId":3}

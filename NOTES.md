@@ -111,5 +111,14 @@ Hibernate: select f1_0.id,f1_0.rue,f1_0.code_postal,f1_0.ville,f1_0.nom from fou
  - `"status": 409,
   "error": "Conflict",
   "trace": "org.springframework.web.server.ResponseStatusException: 409 CONFLICT \"Cet Aarticle existe déja\"\n\tat org.sebsy.compta.service.CatalogueService.creer(CatalogueService.java:51)\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.`
- - 
+ - Je crée la branch `data-rest`
+
+ - J'ai rajouter le api.http : et voici les prédictions de chaque requettes :
+ - ### Première requette : Obtenu : 200
+ - ### Deuxième requette : Obtenu : 404
+ - ### Troisième requette : Obtenu : 200
+ - ### Quatrieme requette : Obtenu : 200
+ - ### Cinquième requette : 201, Location: /api/articles/{id}
+ - ### Sixième requette : Obtenu : 400
+
 

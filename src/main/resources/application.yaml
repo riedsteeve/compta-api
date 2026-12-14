@@ -1,4 +1,8 @@
 spring:
+  data:
+    rest:
+      base-path: /data
+      detection-strategy: annotated
   application:
     name: compta-api
   datasource:
