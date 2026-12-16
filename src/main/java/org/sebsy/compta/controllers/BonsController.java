@@ -23,12 +23,14 @@ public class BonsController {
         return bonService.findByNumero(numero);
     }
 
+    /*
     @PostMapping("/articles")
     ResponseEntity<ArticleDto> creer(@Valid @RequestBody NouvelArticle n) {
         BonDto cree = bonService.
         URI location = UriComponentsBuilder.fromPath("/api/articles/{id}").build(cree.id());
         return ResponseEntity.created(location).body(cree);
     }
+     */
 
 
 }
