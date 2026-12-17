@@ -63,7 +63,6 @@ public class BonService {
                         "L'article " + article.getRef() + " figure deux fois dans le bon");
             }
         }
-        // cascade PERSIST : les lignes sont enregistrées avec le bon
         return BonDto.of(bons.save(bon));
     }
 }
