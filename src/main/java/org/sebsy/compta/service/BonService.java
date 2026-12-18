@@ -35,6 +35,8 @@ public class BonService {
         return bons.findByFournisseurId(fournisseurId, pageable).map(BonDto::of);
     }
 
+
+
     public BonDto findByNumero(int numero) {
         return bons.findByNumero(numero).map(BonDto::of)
                 .orElseThrow(() -> new Introuvable("Bon " + numero + " introuvable"));
