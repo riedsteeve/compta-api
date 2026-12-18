@@ -3,6 +3,9 @@ spring:
     rest:
       base-path: /data
       detection-strategy: annotated
+    web:
+      pageable:
+        serialization-mode: via_dto
   application:
     name: compta-api
   datasource:

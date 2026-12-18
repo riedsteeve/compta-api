@@ -23,3 +23,10 @@ POST {{base}}/api/articles
 Content-Type: application/json
 
 {"ref":"HTTP-02","designation":"Article de test invalide","prix":-2,"fournisseurId":3}
+
+
+### 1. Pour creer un bon
+POST {{base}}/api/bons
+Content-Type: application/json
+
+{"fournisseurId":3,"lignes":[{"articleId":6,"quantite":20},{"articleId":8,"quantite":2}]}
