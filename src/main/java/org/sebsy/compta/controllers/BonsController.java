@@ -57,4 +57,5 @@ public class BonsController {
     ProblemDetail statut(ResponseStatusException e) {
         return ProblemDetail.forStatusAndDetail(e.getStatusCode(), e.getReason());
     }
+
 }
