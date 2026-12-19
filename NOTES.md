@@ -124,5 +124,26 @@ Hibernate: select f1_0.id,f1_0.rue,f1_0.code_postal,f1_0.ville,f1_0.nom from fou
 
 # TP final bon de commande
  - Le mvn test passe
- - 
+
+ ## Jalon 1 : lire un bon
+ - J'ai fait `BonDto` (numero, fournisseur, statut, totalHt, lignes) pour ne jamais sortir l'entité `Bon`
+ - `BonService.findByNumero` et la route `GET /api/bons/{numero}`, 404 si le bon n'existe pas
+
+ ## Jalon 2 : créer un bon
+ - `NouveauBon` pour ce que le client envoie (fournisseurId + lignes), avec les contraintes de validation
+ - `BonService.creerbon` : le numéro est donné par l'API (`maxNumero() + 1`), les lignes sont enregistrées avec le bon grâce au cascade
+ - `POST /api/bons` rend 201 et un `Location: /api/bons/{numero}`
+
+ ## Jalon 3 :
+ - J'ai fait un `@RestControllerAdvice` (`GestionErreurs`) qui renvoie des `ProblemDetail` :
+   - 400 de la validation avec le champ `champs`
+   - `Introuvable` en 404, `Conflit` en 409
+ - J'ai retiré les `@ResponseStatus` des exceptions
+ - Un article sur deux lignes : c'est `Bon.ajouterLigne` qui le refuse avec une `IllegalStateException`, je la traduis en 409
+
+ ## Jalon 4 : 
+ - La route `GET /api/fournisseurs/{id}/bons`
+ - J'ai mis `serialization-mode: via_dto` dans le yaml mais ça ne marchait pas car Spring Data REST crée son propre `pageableResolver`, donc `DataWebAutoConfiguration` se désactive
+   - J'ai fait `PaginationConfig` qui lit la propriété du yaml et crée le bean `SpringDataWebSettings`
+ - Un tri inconnu (`?sort=inconnu`) donnait une 500. L'exception dans le journal : `org.springframework.data.core.PropertyReferenceException`, je la traduis en 400
 
