@@ -6,10 +6,8 @@ import org.sebsy.compta.repo.ArticleRepository;
 import org.sebsy.compta.repo.FournisseurRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -48,7 +46,7 @@ public class CatalogueService {
                 .orElseThrow(() -> new Introuvable("Fournisseur " + n.fournisseurId() + " introuvable"));
         //Je vérifie si l'article n'existe pas encore en base
         if (articles.existsByRef(n.ref())){
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Cet Aarticle existe déja");
+            throw new Conflit("L'article " + n.ref() + " existe déjà");
         }
         Article a = new Article(n.ref(), n.designation(), n.prix());
         f.ajouterArticle(a);

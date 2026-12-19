@@ -7,11 +7,9 @@ import org.sebsy.compta.repo.ArticleRepository;
 import org.sebsy.compta.repo.BonRepository;
 import org.sebsy.compta.repo.FournisseurRepository;
 import org.springframework.data.domain.Page;
-import org.springframework.http.HttpStatus;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 
@@ -54,16 +52,10 @@ public class BonService {
             Article article = articles.findById(l.articleId())
                     .orElseThrow(() -> new Introuvable("Article " + l.articleId() + " introuvable"));
             if (!article.getFournisseur().equals(fournisseur)) {
-                throw new ResponseStatusException(HttpStatus.CONFLICT,
-                        "L'article " + article.getRef() + " n'est pas vendu par " + fournisseur.getNom());
+                throw new Conflit("L'article " + article.getRef() + " n'est pas vendu par " + fournisseur.getNom());
             }
-            try {
-                bon.ajouterLigne(article, l.quantite());
-            } catch (IllegalStateException e) {
-                // Deux lignes du même article
-                throw new ResponseStatusException(HttpStatus.CONFLICT,
-                        "L'article " + article.getRef() + " figure deux fois dans le bon");
-            }
+            // le cas de deux lignes du même article
+            bon.ajouterLigne(article, l.quantite());
         }
         return BonDto.of(bons.save(bon));
     }
